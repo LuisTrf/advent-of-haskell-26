@@ -1,5 +1,4 @@
 import Data.List (group, sort, sortBy)
-import Data.Ord (comparing)
 import Data.Function (on)
 
 main :: IO ()
