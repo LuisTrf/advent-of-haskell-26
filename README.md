@@ -1,2 +1,2 @@
-# advent_of_haskell_26
-AOC26 solutions written in Haskell.
+# advent-of-haskell-26
+Advent of Code 2026 solutions written in Haskell.
