@@ -8,15 +8,16 @@ import Data.List (elemIndex, sort)
 import Data.Ord (comparing)
 import Data.Maybe (fromMaybe)
 
-wpOrd :: String
-wpOrd = "rvbgyo"
-
 newtype Waypoint = Waypoint Char
     deriving (Show, Eq)
 
 instance Ord Waypoint where
     compare :: Waypoint -> Waypoint -> Ordering
     compare = comparing (\(Waypoint c) -> fromMaybe (length wpOrd) $ elemIndex c wpOrd)
+        where
+            wpOrd :: String
+            wpOrd = "rvbgyo"
+
 
 toWaypoint :: Char -> Waypoint
 toWaypoint c = (Waypoint c)
