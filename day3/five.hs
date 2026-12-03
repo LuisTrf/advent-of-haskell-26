@@ -2,9 +2,6 @@
 Not terribly efficient: a set would be better.
 -}
 
-import Data.List (delete)
-import Distribution.Compat.Lens (_1)
-
 main :: IO ()
 main = do
     s <- readFile "input3.txt"
@@ -35,7 +32,7 @@ getSquares vs = squares (head vs) (tail vs) + getSquares (tail vs)
         squares v1@(r1, c1) vertices@(v2@(r2, c2):vs)
             | r1 /= r2 = 0
             | (r1+dc, c1) `elem` vertices && (r2+dc, c2) `elem` vertices 
-                = 1 + squares v1 (delete v2 $ vertices)
+                = 1 + squares v1 vs
             | otherwise = squares v1 vs
             where
                 dc = c2-c1
